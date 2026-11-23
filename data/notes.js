@@ -1242,5 +1242,80 @@ window.NOTES = [
         "If one day I no longer feel like working, or the pressure of life grows too heavy, I will probably book a ticket to Copenhagen at once, and come back for a day or two of baptism."
       ]
     ]
+  },
+  {
+    "date": "2026-11-21",
+    "title": "Accent and Appetite",
+    "slug": "accent-and-appetite",
+    "category": "Reflection",
+    "place": "于加利福尼亚州帕萨迪纳\nPasadena, CA",
+    "languages": ["Chinese", "English"],
+    "photo": {
+      "file": "accent-and-appetite.jpeg",
+      "alt": "Dominique Fung’s painting Sans Les Mains: hands and bare legs reach in from every side around a round table of food, with a hot pot at the center",
+      "credit": [
+        "Dominique Fung (b. 1987), <i>Sans Les Mains</i>, 2022. Oil on canvas, 81 7/8 × 104 1/8 in. (208 × 264.5 cm).",
+        "The Huntington Library, Art Museum, and Botanical Gardens; purchased with funds from Dominic and Ellen Ng.",
+        "© Dominique Fung 2022, courtesy of Jeffrey Deitch Gallery and Nicodim Gallery."
+      ]
+    },
+    "prose": [
+      [
+        "一个人的口音里，藏着他吃过的食物吗？",
+        "Does a person’s accent hide the food they have eaten?"
+      ],
+      [
+        "我第一次认真琢磨英语口音，是因为有天说着说着英语，嘴巴突然觉得别扭。",
+        "The first time I seriously thought about English accents was the day my mouth suddenly felt awkward in the middle of speaking English."
+      ],
+      [
+        "高中和大学练口语时，我跟不少澳大利亚人混过，不知不觉学了些发音。比如 direction，我把开头的 di- 读成 /daɪ/，不是美国人的 /dɪ/。可我大部分英语是美式的，所以一句顺顺当当的美式英语里，时不时会蹦出一个澳洲味儿的词。",
+        "When I was practicing speaking in high school and college, I spent time with quite a few Australians and picked up some pronunciations without noticing. Take “direction”: I say the opening di- as /daɪ/, not the American /dɪ/. But most of my English is American, so inside a perfectly smooth sentence of American English, an Australian-flavored word pops out now and then."
+      ],
+      [
+        "我开始留意口音是怎么用嘴的。拿 bottle 来说，中间的 /t/ 在三种口音里落点不一样。/t/ 是个音位，说话的人心里认的是同一个音，但落到嘴上，不同位置有不同读法，这些读法叫音位变体（allophone），本地人通常听不出差别。传统 RP 读清晰的齿龈塞音 [t]，[ˈbɒtəl]。美式在两个元音之间会闪音化（flapping），变成齿龈闪音 [ɾ]，舌尖在齿龈上快速碰一下，[ˈbɑɾl̩]。伦敦和河口英语一带常见 T-glottalization，变成喉塞音 [ʔ]，闭合挪到声门，[ˈbɒʔl̩]。同一个 /t/，一个靠舌尖，一个靠喉咙。",
+        "I began to notice how accents use the mouth. Take “bottle”: the /t/ in the middle lands in a different place in each of three accents. /t/ is a phoneme, meaning the speaker feels it to be one and the same sound, but once it reaches the mouth it is pronounced differently in different positions. These variants are called allophones, and native speakers usually cannot hear the difference. Traditional RP uses a clear alveolar stop [t], [ˈbɒtəl]. American English flaps between two vowels, turning it into an alveolar flap [ɾ], the tip of the tongue tapping quickly against the alveolar ridge, [ˈbɑɾl̩]. In London and Estuary English, T-glottalization is common, turning it into a glottal stop [ʔ], with the closure moved to the glottis, [ˈbɒʔl̩]. The same /t/: one relies on the tongue tip, another on the throat."
+      ],
+      [
+        "这些是我嘴上的体会，但它让我想起一个老问题：一个民族吃什么，会不会最后影响他们怎么说话？",
+        "These are things I felt in my own mouth, but they reminded me of an old question: could what a people eats end up shaping how they speak?"
+      ],
+      [
+        "2019 年《Science》上有项研究说，农业出现以后，人吃的东西从硬变软，牙磨得少了，上门牙盖着下门牙的咬合就保住了，/f/、/v/ 更好发。食物改牙齿不稀奇，牙齿反过来改语言，才让我意外。",
+        "A 2019 study in Science argued that after the rise of agriculture, the food people ate went from hard to soft, their teeth wore down less, and the overbite, with the upper incisors covering the lower ones, was preserved, which made /f/ and /v/ easier to produce. Food changing teeth is no surprise; teeth in turn changing language is what astonished me."
+      ],
+      [
+        "我自己的看法是：嘴里能练的肌肉，吃饭比说话练得多。舌头和嘴唇是发音器官（articulators），也是进食器官，吃饭时一直在干活，说话用的是同一套。吃什么，练的就是什么。当然，进食的运动模式和言语不完全一样，前者是搬运和搅拌，后者是快速精确的小幅度动作，中间怎么连上的，没人替我证明过。但舌头在吃饭和说话时，是同一条舌头。",
+        "My own view is this: of the muscles in the mouth that can be trained, eating trains them more than speaking does. The tongue and lips are articulators, and they are also organs of eating. They are at work all through a meal, and speech uses the same set. Whatever you eat is what you train. Of course, the movement patterns of eating and speech are not quite the same: the former is carrying and stirring, the latter quick, precise, small-range motion, and how the two connect is something no one has proved for me. But the tongue at the table and the tongue in speech are the same tongue."
+      ],
+      [
+        "下面纯属玩笑，没有任何证据。",
+        "What follows is purely a joke, without any evidence."
+      ],
+      [
+        "加州人爱吃沙拉，菜叶得靠舌头顶着、卷着、推着满嘴跑，嘴唇还得拢着不让它掉出来。舌头和嘴唇天天这么练，是不是就练出了 GOOSE-fronting，dude、cool 里的元音往前跑。",
+        "Californians love salad. The leaves have to be pushed, rolled, and shoved around the mouth by the tongue, while the lips close in to keep them from falling out. With the tongue and lips trained like this every day, could that be what produced GOOSE-fronting, the vowel in “dude” and “cool” moving forward?"
+      ],
+      [
+        "英国人的传统饭偏稠偏黏，土豆泥、燕麦粥、布丁、炖烂的肉，嚼不了几下，全靠舌根一下一下往后推。舌根天天这么练，是不是就练出了靠后的发音：bottle 里的 /t/ 退到声门，末尾的 /l/ 是舌根抬向软腭的暗 l（dark l）。",
+        "The traditional British meal leans thick and sticky: mashed potatoes, porridge, pudding, meat stewed until it falls apart. There is hardly any chewing, and it all depends on the back of the tongue pushing backward, one stroke at a time. With the tongue root trained like this every day, could that be what produced sounds made far back: the /t/ in “bottle” retreating to the glottis, and the final /l/ as the dark l, with the back of the tongue raised toward the soft palate?"
+      ],
+      [
+        "意大利人爱吃意面，舌尖和嘴唇一直在卷、在吸。舌尖天天这么练，是不是就练出了打得飞快的颤音 r，和 spaghetti 里多停一拍的双辅音。",
+        "Italians love pasta, and the tip of the tongue and the lips are always curling and slurping. With the tongue tip trained like this every day, could that be what produced the rapidly rolled trill r, and the double consonant in “spaghetti” that lingers a beat longer?"
+      ],
+      [
+        "不过比吃出来的发音更值得想的，是 RP 这样的“标准口音”是怎么来的。萧伯纳的《卖花女》把这事演得很直白：语言学家 Professor Higgins 训练卖花女 Eliza Doolittle 的发音，想让上流社会把她当淑女。她没因为改了元音变聪明，别人对她的态度却变了。所谓标准发音，不是人类发声的最优解，是某个阶级把自己的说话习惯，成功变成了社会规矩。",
+        "But more worth thinking about than pronunciation shaped by food is where a “standard accent” like RP comes from. George Bernard Shaw’s Pygmalion plays this out quite plainly: the phonetician Professor Higgins trains the flower girl Eliza Doolittle’s pronunciation so that high society will take her for a lady. She did not become smarter by changing her vowels, yet how others treated her changed. So-called standard pronunciation is not the optimal solution of human vocalization; it is one class’s speech habits successfully turned into a social rule."
+      ],
+      [
+        "这么一想，我那些偶尔冒出来的澳洲音，就是年轻时聊天学来的，即使后来英语往美式靠，那几个音也没走。",
+        "Thinking about it this way, the Australian sounds that surface now and then in my speech are simply what I picked up chatting when I was young, and even after my English later leaned American, those few sounds did not leave."
+      ],
+      [
+        "我原以为是嘴不适应那几个词，其实是在同一句话里，碰巧听见了不同年头的自己。",
+        "I had thought my mouth was just uncomfortable with those few words, but in fact, within a single sentence, I had happened to hear myself from different years."
+      ]
+    ]
   }
 ];
