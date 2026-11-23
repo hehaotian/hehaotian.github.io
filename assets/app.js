@@ -154,7 +154,7 @@ function syncReader() {
   }
   openTab = m[1];
   if (!was) { lastFocus = document.activeElement; savedY = window.scrollY; }
-  reader.innerHTML = `<div class="sheet" tabindex="-1"><div class="bar"><button type="button" class="save" title="Save as image" aria-label="Save as image">↓</button><a class="close" href="#${openTab}" title="Close" aria-label="Close">✕</a></div><article>${html}</article>${relatedHTML(openTab, decodeURIComponent(m[2]))}${pageNav(openTab, m[2])}</div>`;
+  reader.innerHTML = `<div class="sheet" tabindex="-1"><div class="bar"><button type="button" class="save" title="Save as image (Shift-click: Chinese only)" aria-label="Save as image">↓</button><a class="close" href="#${openTab}" title="Close" aria-label="Close">✕</a></div><article>${html}</article>${relatedHTML(openTab, decodeURIComponent(m[2]))}${pageNav(openTab, m[2])}</div>`;
   const endEl = reader.querySelector("article .end"); if (endEl) reader.querySelector(".sheet").append(endEl);   // the copyright line closes the page, after Related and Older / Newer
   reader.setAttribute("aria-label", (reader.querySelector("h1") || {}).textContent || "Page");
   reader.hidden = false; reader.scrollTop = 0;
@@ -163,20 +163,26 @@ function syncReader() {
 }
 reader.addEventListener("click", e => {
   if (e.target === reader) location.hash = "#" + openTab;   // click outside the page to close
-  if (e.target.closest(".save")) saveImage(e.target.closest(".save"));
+  if (e.target.closest(".save")) saveImage(e.target.closest(".save"), e.shiftKey);
   const lb = e.target.closest(".langsw button");   // E / 中 switch on a Plates page
   if (lb) { try { localStorage.setItem("plateLang", lb.dataset.lang); } catch (_) {} const y = reader.scrollTop; syncReader(); reader.scrollTop = y; }
 });
 
 // "Save image": the whole open page (not just the part in view) as a PNG. Done without a library: the article is cloned with its
 // computed styles inlined, wrapped in an SVG <foreignObject>, and drawn onto a canvas.
-async function saveImage(btn) {
+async function saveImage(btn, zhOnly) {   // zhOnly (Shift-click): leave out the English translation, keep the Chinese
   const art = reader.querySelector("article");
   if (!art) return;
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = "…";
   try {
     const w = art.offsetWidth, pad = 44;
+    // load every photo first (a lazy one further down is still empty, 0px high, and that height would be copied into the picture with the styles)
+    await Promise.all([...art.querySelectorAll("img")].map(async el => {
+      el.loading = "eager";
+      if (!el.complete) await new Promise(ok => { el.addEventListener("load", ok, { once: true }); el.addEventListener("error", ok, { once: true }); });
+      await el.decode().catch(() => {});
+    }));
     const clone = art.cloneNode(true);
     const src = [art, ...art.querySelectorAll("*")], dst = [clone, ...clone.querySelectorAll("*")];
     src.forEach((el, i) => {
@@ -185,11 +191,19 @@ async function saveImage(btn) {
     });
     // images are embedded as data URLs, since an SVG drawn as an image cannot fetch anything
     await Promise.all(src.filter(el => el.tagName === "IMG").map(async el => {
+      // a photo further down the page may not be loaded yet (loading="lazy"): load it now and wait, or it would be missing from the picture
+      el.loading = "eager";
+      if (!el.complete) await new Promise(ok => { el.addEventListener("load", ok, { once: true }); el.addEventListener("error", ok, { once: true }); });
       await el.decode().catch(() => {});
+      if (!el.naturalWidth) return;
+      // shrunk to what the picture can show (twice the page width) and kept as JPEG when it is a photo: a full-size PNG makes the SVG so large that Safari never finishes loading it
+      const k = Math.min(1, (w * 2) / (el.naturalWidth || 1)), jpg = /\.jpe?g(\?|$)/i.test(el.currentSrc || el.src);
       const c = document.createElement("canvas");
-      c.width = el.naturalWidth; c.height = el.naturalHeight;
-      c.getContext("2d").drawImage(el, 0, 0);
-      dst[src.indexOf(el)].setAttribute("src", c.toDataURL("image/png"));
+      c.width = Math.max(1, Math.round(el.naturalWidth * k)); c.height = Math.max(1, Math.round(el.naturalHeight * k));
+      c.getContext("2d").drawImage(el, 0, 0, c.width, c.height);
+      const d = dst[src.indexOf(el)];
+      d.setAttribute("src", jpg ? c.toDataURL("image/jpeg", .9) : c.toDataURL("image/png"));
+      d.removeAttribute("loading"); d.removeAttribute("decoding");   // a lazy image inside the SVG snapshot never scrolls into view, so it would stay blank
     }));
     // a video cannot be drawn into the picture, so it becomes its current frame
     src.filter(el => el.tagName === "VIDEO" && el.videoWidth).forEach(el => {
@@ -201,19 +215,27 @@ async function saveImage(btn) {
       im.setAttribute("style", dst[src.indexOf(el)].getAttribute("style"));
       dst[src.indexOf(el)].replaceWith(im);
     });
+    if (zhOnly) {   // Chinese only: drop the English paragraphs and close up the gaps they left (the spacing was made for two paragraphs per block)
+      dst.forEach(el => { if (el.tagName !== "IMG" && el.tagName !== "VIDEO") { el.style.height = "auto"; el.style.blockSize = "auto"; } });   // the copied styles carry each block's old pixel height, which would keep the empty space
+      dst.filter(el => el.classList && el.classList.contains("en")).forEach(el => el.remove());
+      dst.filter(el => el.classList && el.classList.contains("prose") && !el.classList.contains("phead") && !el.classList.contains("pfile")).forEach(el => { el.style.marginBottom = "0"; });
+      dst.filter(el => el.tagName === "IMG").forEach(el => { el.style.marginTop = "28px"; });   // the painting keeps its English credit below it
+    }
+    let endClone = null;
     const endEl = reader.querySelector(".sheet > .end");   // the copyright line sits below the article on screen, but belongs in the picture
-    if (endEl) { const c = endEl.cloneNode(true), cs = getComputedStyle(endEl); c.setAttribute("style", Array.from(cs).map(p => `${p}:${cs.getPropertyValue(p)}`).join(";")); c.style.padding = "0"; clone.append(c); }
+    if (endEl) { const c = endEl.cloneNode(true), cs = getComputedStyle(endEl); c.setAttribute("style", Array.from(cs).map(p => `${p}:${cs.getPropertyValue(p)}`).join(";")); c.style.cssText += ";width:100%;box-sizing:border-box;padding:48px 0 0;margin:0;text-align:center"; endClone = c; }
     const wrap = document.createElement("div");
     wrap.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
-    wrap.setAttribute("style", `width:${w}px;padding:${pad}px 0 0;background:#fbf9f4;color:#111;font-family:${getComputedStyle(art).fontFamily}`);
+    wrap.setAttribute("style", `width:${w}px;padding:${pad}px 0 ${pad}px;background:#fbf9f4;color:#111;font-family:${getComputedStyle(art).fontFamily}`);
     wrap.append(clone);
+    if (endClone) { clone.style.paddingBottom = "0"; wrap.append(endClone); }   // the copyright line closes the picture, centred on the full width
     document.body.append(wrap);
     const h = wrap.offsetHeight;
     wrap.remove();
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
     const img = new Image();
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    await img.decode();
+    await Promise.race([img.decode(), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 30000))]);   // never leave the button spinning
     const scale = 2, canvas = document.createElement("canvas");
     canvas.width = w * scale; canvas.height = h * scale;
     const ctx = canvas.getContext("2d");
@@ -221,12 +243,12 @@ async function saveImage(btn) {
     const blob = await new Promise((ok, no) => canvas.toBlob(b => b ? ok(b) : no(new Error("empty")), "image/png"));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = (location.hash.split("/")[1] || "page") + ".png";
+    a.download = (location.hash.split("/")[1] || "page") + (zhOnly ? "-zh" : "") + ".png";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   } catch (err) {
     console.error(err);
-    alert("Sorry, this browser could not make the image.");
+    alert("Sorry, this browser could not make the image." + (err && err.name ? "\n(" + err.name + ": " + (err.message || "") + ")" : ""));
   } finally {
     btn.disabled = false; btn.textContent = label;
   }
