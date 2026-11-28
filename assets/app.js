@@ -755,7 +755,7 @@ fillLatest();
       if (window.travelsInit) window.travelsInit(window.PLACES || []);   // Travels uses the same place list
       // the stop list holds real dates, planned trips included: "latest" is the last stop away from home that has begun by today's date on the real calendar (local time), recomputed every time the page loads
       const today = new Date().toLocaleDateString("en-CA");   // YYYY-MM-DD
-      const here = (window.PLACES || []).filter(p => p.from <= today && !atHome(p)).sort((a, b) => (a.from < b.from ? -1 : 1)).pop();
+      const here = (window.PLACES || []).filter(p => p.from <= today && !atHome(p)).sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0)).pop();
       if (!here) return;
       const [city, region, country] = here.name.split(",").map(t => t.trim());
       const where = country === "United States" && ST[region] ? `${city}, ${ST[region]}` : `${city}, ${country || region}`;
